@@ -1,7 +1,7 @@
 # RouteLab publication checklist
 
 Stage 8 prepares a local learning project. No license for original work has
-been chosen. Nothing has been published, pushed or deployed.
+been chosen. The source is on GitHub. The application runs locally.
 
 ## Before a public source release
 
@@ -21,7 +21,7 @@ been chosen. Nothing has been published, pushed or deployed.
 4. Keep the derived Massachusetts polygon archive local. No explicit
    redistribution grant for the [LMEC prepared file](https://github.com/nblmc/massachusetts-municipal-boundaries)
    was identified in this review. Confirm upstream permissions before bundling
-   data. The README explains optional preparation. Without polygons routes
+   data. [DEVELOPMENT.md](DEVELOPMENT.md) explains optional preparation. Without polygons routes
    still load and the live town list is unavailable.
 5. Review the licenses below and select terms for original work only. Repeat
    dependency advisory and license checks against the final lockfiles before
