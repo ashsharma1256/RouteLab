@@ -1,0 +1,213 @@
+{
+  "units": {
+    "mile": 1609.344,
+    "foot": 0.3048,
+    "earth": 6371008.8
+  },
+  "model": {
+    "distance_tolerance_m": 8046.72,
+    "loop_closure_tolerance_m": 10.0,
+    "traffic": {
+      "0": 0.5,
+      "1": 1.0,
+      "2": 0.6,
+      "3": 0.25,
+      "4": 0.05,
+      "5": 0.1,
+      "6": 0.0,
+      "7": 0.05,
+      "8": 0.5,
+      "9": 0.5,
+      "10": 0.5
+    },
+    "surface": {
+      "0": 0.4,
+      "1": 0.0,
+      "2": 0.8,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.3,
+      "6": 0.3,
+      "7": 0.4,
+      "8": 0.5,
+      "9": 0.7,
+      "10": 0.7,
+      "11": 1.0,
+      "12": 1.0,
+      "13": 1.0,
+      "14": 0.3,
+      "15": 1.0,
+      "16": 0.8,
+      "17": 1.0,
+      "18": 0.8
+    },
+    "grades": {
+      "-5": 0.0,
+      "-4": 0.0,
+      "-3": 0.0,
+      "-2": 0.0,
+      "-1": 0.0,
+      "0": 0.0,
+      "1": 0.05,
+      "2": 0.15,
+      "3": 0.4,
+      "4": 0.75,
+      "5": 1.0
+    },
+    "targets": {
+      "easy": 0.0,
+      "moderate": 0.33,
+      "hard": 0.67,
+      "very hard": 1.0
+    },
+    "weights": {
+      "very low": [
+        0.12,
+        0.52,
+        0.12,
+        0.04,
+        0.2
+      ],
+      "low": [
+        0.24,
+        0.36,
+        0.16,
+        0.04,
+        0.2
+      ],
+      "moderate": [
+        0.36,
+        0.2,
+        0.16,
+        0.08,
+        0.2
+      ],
+      "unrestricted": [
+        0.52,
+        0.0,
+        0.2,
+        0.08,
+        0.2
+      ]
+    },
+    "density_scale_ft_per_mile": 125.0,
+    "severity_scale": 0.15,
+    "density_weight": 0.7,
+    "unknown_difficulty": 0.5,
+    "minimum_grade_coverage": 0.8,
+    "summary_relative_tolerance": 0.01,
+    "match_offset_m": 3.0,
+    "match_angle_deg": 12.0,
+    "crossing_clearance_m": 1.0,
+    "match_vertical_m": 5.0,
+    "similarity_threshold": 0.65,
+    "final_count": 5,
+    "similarity_decimals": 12,
+    "chunk_m": 20.0
+  },
+  "search": {
+    "budgets": {
+      "quick": 20,
+      "standard": 60,
+      "thorough": 100
+    },
+    "allocations": {
+      "initial": 0.4,
+      "refine": 0.4,
+      "fresh": 0.2
+    },
+    "operations": {
+      "distance": 0.35,
+      "move": 0.3,
+      "start": 0.2,
+      "edit": 0.15
+    },
+    "pool_size": 12,
+    "parent_exploration": 0.2,
+    "violation_weight": 1.0,
+    "near_fraction": 0.15,
+    "correction_gain": 0.75,
+    "correction_limit": 0.25,
+    "distance_jitter": 0.04,
+    "start_step_m": 1000.0,
+    "waypoint_step_fraction": 0.04,
+    "max_intermediate": 6
+  },
+  "strategies": {
+    "A": {
+      "initial": 0.4,
+      "refine": 0.4,
+      "fresh": 0.2
+    },
+    "B": {
+      "initial": 0.5,
+      "refine": 0.2,
+      "fresh": 0.3
+    },
+    "C": {
+      "initial": 1.0,
+      "refine": 0.0,
+      "fresh": 0.0
+    }
+  },
+  "experimental": {
+    "distance": 0.5,
+    "move": 0.3,
+    "start": 0.15,
+    "edit": 0.05
+  },
+  "stop": {
+    "enabled": true,
+    "mean_limit": 0.35,
+    "worst_limit": 0.45,
+    "improvement": 0.005,
+    "patience": 6
+  },
+  "comparisons": [
+    {
+      "city": "Site 1",
+      "seed": 42,
+      "counts": {
+        "A": 5,
+        "B": 5,
+        "C": 5
+      },
+      "means": {
+        "A": 0.30239168906791614,
+        "B": 0.32423018642777063,
+        "C": 0.30825346027363965
+      },
+      "winner": "A"
+    },
+    {
+      "city": "Site 1",
+      "seed": 123,
+      "counts": {
+        "A": 5,
+        "C": 5,
+        "B": 5
+      },
+      "means": {
+        "A": 0.2805160621481833,
+        "C": 0.2757464210935976,
+        "B": 0.28429969876148187
+      },
+      "winner": "C"
+    },
+    {
+      "city": "Site 2",
+      "seed": 42,
+      "counts": {
+        "B": 5,
+        "A": 5,
+        "C": 5
+      },
+      "means": {
+        "B": 0.27139659963930646,
+        "A": 0.27109726283906777,
+        "C": 0.27356397638374425
+      },
+      "winner": "A"
+    }
+  ]
+}
