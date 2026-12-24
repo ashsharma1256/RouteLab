@@ -41,7 +41,10 @@ def client():
 
 
 def enabled():
-    return os.getenv("ROUTELAB_PUBLIC") == "1"
+    return (
+        os.getenv("ROUTELAB_PUBLIC") == "1"
+        or os.getenv("ROUTELAB_QUOTA_ENABLED") == "1"
+    )
 
 
 def consume(category, limit, window):

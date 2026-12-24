@@ -15,6 +15,7 @@ from backend.optimizer import BUDGET_STOP, QUALITY_STOP, optimize
 @dataclass
 class Job:
     state: SearchStatus
+    owner: str | None = None
     cancel: Event = field(default_factory=Event)
     result: Results | None = None
 
@@ -68,23 +69,32 @@ class Searches:
         self.worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="routes")
         self.limiter = limiter or Limiter()
 
-    def submit(self, request: SearchRequest) -> SearchStatus:
+    def submit(
+        self, request: SearchRequest, owner=None
+    ) -> SearchStatus:
         state = SearchStatus(id=uuid4(), status="queued", phase="queued", requests_used=0,
                              request_budget=BUDGETS[request.mode])
         with self.lock:
+            if owner is not None and any(
+                job.result is None
+                for job in self.jobs.values()
+            ):
+                raise OverflowError
             if len(self.jobs) >= self.capacity:
                 finished = next((k for k, v in self.jobs.items() if v.result is not None), None)
                 if finished is None:
                     raise OverflowError
                 del self.jobs[finished]
-            job = Job(state)
+            job = Job(state, owner=owner)
             self.jobs[state.id] = job
             self.worker.submit(self.run, job, request)
         return state
 
-    def inspect(self, job_id, cancel=False):
+    def inspect(self, job_id, cancel=False, owner = None):
         with self.lock:
             job = self.jobs[job_id]
+            if job.owner != owner:
+                raise KeyError(job_id)
             if cancel and not job.result:
                 job.cancel.set()
                 if job.state.status == "queued":

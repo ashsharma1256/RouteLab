@@ -12,6 +12,8 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from backend.geocoding import Geocoder, LookupFailure
 from backend.jobs import Searches
 from backend.models import Location, PlaceQuery, Places, Results, SearchRequest, SearchStatus
+from backend import visitors
+from starlette.concurrency import run_in_threadpool
 
 
 @asynccontextmanager
@@ -72,45 +74,61 @@ async def health() -> dict[str, str]:
 
 
 @app.post("/searches", status_code=202)
-async def submit(body: SearchRequest) -> SearchStatus:
-    """Queue a live search. Quick, Standard and Thorough allow 20, 60 and 100 requests."""
+async def submit(body: SearchRequest, request: Request) -> SearchStatus:
+    await run_in_threadpool(
+        visitors.enforce, request, "search"
+    )
+
     try:
-        return app.state.searches.submit(body)
+        return app.state.searches.submit(
+            body,
+            owner=visitors.visitor_id(request),
+        )
     except OverflowError:
-        raise HTTPException(429, "Local queue full. Try again later.") from None
+        raise HTTPException(
+            429, "Search service busy. Try again later."
+        ) from None
 
 
-def inspect_search(job_id, cancel=False):
+def inspect_search(job_id, request, cancel=False):
     try:
-        return app.state.searches.inspect(job_id, cancel)
+        return app.state.searches.inspect(
+            job_id,
+            cancel=cancel,
+            owner=visitors.visitor_id(request),
+        )
     except KeyError:
-        raise HTTPException(404, "Unknown or expired search.") from None
+        raise HTTPException(
+            404, "Unknown or expired search."
+        ) from None
 
 
 @app.get("/searches/{job_id}")
-async def status(job_id: UUID) -> SearchStatus:
-    """Read queue state, current phase and actual request usage."""
-    return inspect_search(job_id)[0]
+async def status(job_id: UUID, request: Request) -> SearchStatus:
+    return inspect_search(job_id, request)[0]
 
 
-@app.get("/searches/{job_id}/results", responses={409: {"description": "Search still in progress"}})
-async def results(job_id: UUID) -> Results:
-    """Return ranked feasible rides, including any retained after interruption."""
-    result = inspect_search(job_id)[1]
+@app.get("/searches/{job_id}/results")
+async def results(job_id: UUID, request: Request) -> Results:
+    result = inspect_search(job_id, request)[1]
+
     if result is None:
         raise HTTPException(409, "Search still in progress.")
+
     return result
 
 
 @app.delete("/searches/{job_id}")
-async def cancel(job_id: UUID) -> SearchStatus:
-    """Cancel a queued or active job. A dispatched request can still finish."""
-    return inspect_search(job_id, cancel=True)[0]
+async def cancel(job_id: UUID, request: Request) -> SearchStatus:
+    return inspect_search(
+        job_id, request, cancel=True
+    )[0]
 
 
 @app.post("/geocode")
-def geocode(body: PlaceQuery) -> Places:
+def geocode(body: PlaceQuery, request: Request) -> Places:
     """Look up an address or place. One separate live lookup, independent of ride budgets."""
+    visitors.enforce(request, "geocode")
     try:
         return app.state.geocoder.lookup(body.query)
     except LookupFailure as exc:
@@ -118,8 +136,9 @@ def geocode(body: PlaceQuery) -> Places:
 
 
 @app.post("/reverse")
-def reverse(body: Location) -> Places:
+def reverse(body: Location, request: Request) -> Places:
     """Optional nearest address, charged to the shared geocoding allowance."""
+    visitors.enforce(request, "geocode")
     try:
         return app.state.geocoder.reverse(body.longitude, body.latitude)
     except LookupFailure as exc:

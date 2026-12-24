@@ -1,6 +1,8 @@
 import base64
 import os
 import secrets
+from backend import visitors
+from fastapi.responses import JSONResponse
 from pathlib import Path
 
 from fastapi import Request
@@ -45,6 +47,30 @@ async def require_password(request: Request, call_next):
 
     return await call_next(request)
 
+@app.middleware("http")
+async def visitor_session(request: Request, call_next):
+    if not visitors.enabled():
+        return await call_next(request)
+
+    visitor = request.cookies.get(visitors.COOKIE_NAME)
+
+    if not visitor or len(visitor) != 43:
+        visitor = visitors.new_visitor()
+
+    request.state.visitor_id = visitor
+
+    response = await call_next(request)
+
+    response.set_cookie(
+        key=visitors.COOKIE_NAME,
+        value=visitor,
+        httponly=True,
+        secure=True,
+        samesite="strict",
+        max_age=86400,
+    )
+
+    return response
 
 app.mount(
     "/",
