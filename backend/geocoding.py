@@ -5,7 +5,7 @@ from threading import Lock
 
 import requests
 
-from backend import ors
+from backend import ors, usage
 from backend.api import Limiter
 from backend.models import Place, Places
 
@@ -41,6 +41,7 @@ class Geocoder:
         with self.lock:
             try:
                 self.limiter.acquire("geocode", wait=False)
+                usage.enforce("geocode")
             except ValueError:
                 raise LookupFailure(429) from None
             self.calls += 1

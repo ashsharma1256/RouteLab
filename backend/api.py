@@ -7,7 +7,7 @@ from copy import deepcopy
 
 import requests
 
-from backend import ors
+from backend import ors, usage
 from backend.optimization_config import ApiConfig, DIRECTIONS_500_PAUSE_AFTER
 
 
@@ -86,6 +86,7 @@ class RequestBudget:
             if self.remaining <= 0:
                 raise ValueError("Request budget exhausted")
             self.limiter.acquire(endpoint)
+            usage.enforce(endpoint)
             self.calls[self.phase][endpoint] += 1
             if attempt:
                 self.retries[endpoint] += 1
