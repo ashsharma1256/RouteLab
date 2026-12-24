@@ -114,7 +114,7 @@ function Layers({
           tileerror: () => setError(true),
           tileload: () => setError(false),
         }}
-        attribution='<a href="https://openrouteservice.org/">© openrouteservice.org</a> · &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        attribution='<a href="https://openrouteservice.org/">© openrouteservice.org</a> · &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://www.openstreetmap.org/fixthemap">Report a map issue</a>'
       />
       {!saved && radius && (
         <Circle

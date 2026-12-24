@@ -298,6 +298,9 @@ function App() {
             </select>
           </label>
         )}
+        <a href="/privacy" target="_blank" rel="noopener noreferrer">
+          Privacy & Usage
+        </a>
       </header>
       {method ? (
         <Suspense fallback={<p>Loading methodology…</p>}>
