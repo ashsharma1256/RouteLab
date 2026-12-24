@@ -1014,3 +1014,275 @@ body:has(.method) {
 .method details p {
   font-size: 0.9em;
 }
+
+/* ========================================
+   RouteLab — Visual refinement
+   ======================================== */
+
+:root {
+  color: #242927;
+  --green: #10664f;
+  --light: #eaf2ee;
+  --line: #dce0df;
+  --soft: #68716d;
+}
+
+body {
+  background: #f5f6f7;
+}
+
+/* Typography */
+
+.logo,
+h1,
+h2,
+h3,
+.ride strong {
+  font-family: "Inter Variable", sans-serif;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.logo {
+  font-size: 21px;
+}
+
+h1,
+h2 {
+  font-size: 19px;
+}
+
+label,
+fieldset > b {
+  font-size: 13px;
+  font-weight: 550;
+}
+
+/* Navigation */
+
+header {
+  background: #ffffff;
+  gap: 40px;
+}
+
+.logo span {
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+}
+
+.logo svg {
+  width: 23px;
+  height: 23px;
+}
+
+nav {
+  gap: 22px;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+nav a {
+  border-block-width: 2px;
+}
+
+/* Side panels */
+
+.plan,
+.results {
+  background: #ffffff;
+}
+
+.plan {
+  border-right: 1px solid var(--line);
+}
+
+.results {
+  border-left: 1px solid var(--line);
+}
+
+.title {
+  margin-bottom: 17px;
+}
+
+.plan hr {
+  margin-block: 15px;
+}
+
+.preference {
+  margin-bottom: 14px;
+}
+
+.slider + .slider,
+.switch {
+  margin-top: 17px;
+}
+
+/* Form controls */
+
+.address,
+.preference select,
+.slider span {
+  border-radius: 4px;
+  border-color: #d5d9d7;
+}
+
+.address,
+.preference select {
+  height: 37px;
+}
+
+input[type="range"] {
+  height: 4px;
+  margin-block: 13px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  width: 15px;
+  height: 15px;
+  border-width: 3px;
+  box-shadow: none;
+}
+
+.modes {
+  border-radius: 4px;
+  background: #f0f2f1;
+  padding: 3px;
+}
+
+.modes button {
+  border-radius: 3px;
+  font-weight: 500;
+}
+
+.modes button[aria-pressed="true"] {
+  box-shadow: 0 0 0 1px #dce0df;
+}
+
+.primary {
+  border-radius: 4px;
+  padding: 12px 15px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.reset,
+.actions button {
+  font-weight: 550;
+}
+
+/* Recommended routes */
+
+.ride {
+  border-radius: 4px;
+  box-shadow: none;
+  margin-top: 10px;
+}
+
+.ride.active {
+  border-color: var(--route);
+  box-shadow: inset 3px 0 0 var(--route);
+  background: #f7faf8;
+}
+
+.ride strong {
+  font-size: 21px;
+}
+
+.select {
+  padding: 12px 13px 10px;
+}
+
+.score {
+  background: transparent;
+  padding: 2px 5px;
+  border-radius: 0;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.count {
+  background: transparent;
+  border-radius: 0;
+  color: var(--soft);
+  font-weight: 500;
+}
+
+.metrics {
+  margin-block: 10px;
+}
+
+.facts {
+  padding-top: 9px;
+}
+
+.facts b {
+  font-weight: 550;
+}
+
+.ride summary {
+  font-weight: 500;
+  padding-block: 8px;
+}
+
+/* Map controls and elevation */
+
+.map-ui > * {
+  border-radius: 4px;
+  box-shadow: 0 1px 5px #00000020;
+}
+
+.map-label {
+  padding: 9px 12px;
+  font-weight: 550;
+}
+
+.zoom button {
+  padding: 10px;
+}
+
+.profile {
+  border: 1px solid var(--line);
+}
+
+.profile button {
+  font-weight: 550;
+}
+
+/* Desktop workspace */
+
+@media (min-width: 1001px) {
+  header {
+    height: 54px;
+    padding-inline: 22px;
+  }
+
+  .workspace {
+    height: calc(100dvh - 54px);
+    grid-template-columns:
+      clamp(270px, 21vw, 320px)
+      minmax(0, 1fr)
+      clamp(320px, 24vw, 375px);
+  }
+
+  .plan,
+  .results {
+    padding: 18px;
+  }
+}
+
+/* Preserve the academic methodology style */
+
+.method h1,
+.method h2 {
+  font-family: inherit;
+  letter-spacing: normal;
+}
+
+.method h1 {
+  font-weight: 400;
+}
+
+.method h2 {
+  font-weight: bold;
+}
