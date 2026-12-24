@@ -1421,3 +1421,66 @@ header {
   border-radius: 3px;
   font-size: 12px;
 }
+
+/* Secondary navigation */
+
+.utility-links {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  white-space: nowrap;
+}
+
+.utility-links a {
+  font-size: 12px;
+  font-weight: 400;
+  color: #737373;
+  text-decoration: none;
+}
+
+.utility-links a:hover {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Smaller screens */
+
+@media (max-width: 1000px) {
+  header {
+    gap: 18px;
+  }
+
+  .utility-links {
+    gap: 12px;
+  }
+
+  .utility-links a {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .utility-links {
+    gap: 12px;
+  }
+
+  .utility-links a {
+    font-size: 10px;
+  }
+
+  nav {
+    gap: 16px;
+  }
+
+  .plan,
+  .results {
+    padding: 14px;
+  }
+}

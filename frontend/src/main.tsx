@@ -298,9 +298,18 @@ function App() {
             </select>
           </label>
         )}
-        <a href="/privacy" target="_blank" rel="noopener noreferrer">
-          Privacy & Usage
-        </a>
+        <div className="utility-links">
+          <a
+            href="https://github.com/ashsharma1256/RouteLab"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a href="/privacy">
+            Privacy &amp; Usage
+          </a>
+        </div>
       </header>
       {method ? (
         <Suspense fallback={<p>Loading methodology…</p>}>
