@@ -1286,3 +1286,138 @@ input[type="range"]::-webkit-slider-thumb {
 .method h2 {
   font-weight: bold;
 }
+
+/* UI Stage 2 — Route recommendation list */
+
+.ride {
+  margin-top: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  background: #ffffff;
+}
+
+.ride.active {
+  border-color: var(--line);
+  box-shadow: inset 3px 0 0 var(--route);
+  background: #f1f6f3;
+}
+
+.ride.muted {
+  background: #f5f5f5;
+}
+
+.ride .number {
+  background: transparent;
+  color: var(--route);
+  border-radius: 0;
+  width: 20px;
+  height: 24px;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.ride .select {
+  padding: 14px 12px 10px;
+}
+
+.ride strong {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.ride .score {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ride .metrics {
+  margin-block: 9px;
+  color: #656d69;
+}
+
+.ride .facts {
+  border-top: none;
+  padding-top: 4px;
+}
+
+.ride details {
+  border-top: none;
+  padding-inline: 12px;
+}
+
+.ride summary {
+  font-size: 12px;
+  color: var(--green);
+}
+
+.ride .eye {
+  border-radius: 3px;
+}
+
+/* Integrated elevation panel */
+
+@media (min-width: 1001px) and (min-height: 650px) {
+  .profile {
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    width: auto;
+    border: 0;
+    border-top: 1px solid #dce0df;
+    border-radius: 0;
+    box-shadow: 0 -2px 6px #00000008;
+    background: #ffffff;
+    padding-inline: 16px;
+  }
+
+  .profile button {
+    padding-block: 10px;
+    font-weight: 550;
+  }
+
+  .profile-stats {
+    padding-top: 2px;
+    margin-bottom: 10px;
+  }
+
+  .profile .chart {
+    padding-bottom: 10px;
+  }
+}
+
+/* Minimal navigation */
+
+nav a > svg {
+  display: none;
+}
+
+nav {
+  gap: 24px;
+}
+
+nav a {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+nav a[aria-current] {
+  font-weight: 600;
+}
+
+header {
+  box-shadow: none;
+}
+
+.zoom {
+  border-radius: 3px;
+  border: 1px solid #dce0df;
+  box-shadow: 0 1px 4px #00000012;
+}
+
+.map-label {
+  border-radius: 3px;
+  font-size: 12px;
+}
