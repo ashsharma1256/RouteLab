@@ -1,5 +1,5 @@
 """Local FastAPI entry point. Run a single Uvicorn worker on loopback."""
-
+import os
 from contextlib import asynccontextmanager
 from uuid import UUID
 
@@ -29,7 +29,20 @@ app = FastAPI(title="Local road cycling routes", version="0.4.0", lifespan=lifes
 UI_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
 app.add_middleware(CORSMiddleware, allow_origins=UI_ORIGINS,
                    allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type"])
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
+hosts = ["localhost", "127.0.0.1", "testserver"]
+
+for host in (
+    os.getenv("RENDER_EXTERNAL_HOSTNAME"),
+    os.getenv("ROUTELAB_DOMAIN"),
+):
+    if host:
+        hosts.append(host)
+        UI_ORIGINS.append("https://" + host)
+
+app.add_middleware(
+    TrustedHostMiddleware,
+    allowed_hosts=hosts,
+)
 
 
 @app.middleware("http")
