@@ -12,6 +12,7 @@ import {
 } from "react-leaflet";
 import { Plus, Minus, Scan, ChevronDown, Mountain, Radius } from "lucide-react";
 import { type Point, type Query, type Ride, colors, feet, miles } from "./api";
+const mapTilerKey = import.meta.env.VITE_MAPTILER_KEY;
 interface Props {
   saved?: boolean;
   query: Query;
@@ -108,13 +109,24 @@ function Layers({
   return (
     <>
       <TileLayer
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+        url={
+          mapTilerKey
+            ? `https://api.maptiler.com/maps/outdoor-v4/256/{z}/{x}/{y}.png?key=${mapTilerKey}`
+            : "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        }
         className="tiles"
         eventHandlers={{
           tileerror: () => setError(true),
           tileload: () => setError(false),
         }}
-        attribution='<a href="https://openrouteservice.org/">© openrouteservice.org</a> · &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://www.openstreetmap.org/fixthemap">Report a map issue</a>'
+        attribution={
+          (mapTilerKey
+            ? '<a href="https://www.maptiler.com/copyright/">© MapTiler</a> · '
+            : '') +
+          '<a href="https://openrouteservice.org/">© openrouteservice.org</a> · ' +
+          '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> contributors · ' +
+          '<a href="https://www.openstreetmap.org/fixthemap">Report a map issue</a>'
+        }
       />
       {!saved && radius && (
         <Circle
@@ -420,6 +432,19 @@ export function RideMap(props: Props) {
       >
         <Layers {...props} />
       </MapContainer>
+      {mapTilerKey && (
+        <a
+          className="maptiler-credit"
+          href="https://www.maptiler.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            src="https://api.maptiler.com/resources/logo.svg"
+            alt="MapTiler"
+          />
+        </a>
+      )}
     </section>
   );
 }

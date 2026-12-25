@@ -242,6 +242,8 @@ async def privacy():
             <a href="https://render.com/">Render</a>
             and
             <a href="https://upstash.com/">Upstash</a>.
+            Map tiles:
+            <a href="https://www.maptiler.com/">MapTiler</a>.
         </p>
 
         <h2>06. Routing limitations</h2>

@@ -5,6 +5,10 @@ COPY frontend/package*.json ./
 RUN npm ci
 COPY frontend/ ./
 ENV VITE_API_URL=/
+
+ARG VITE_MAPTILER_KEY
+ENV VITE_MAPTILER_KEY=${VITE_MAPTILER_KEY}
+
 RUN npm run build
 
 FROM python:3.13-slim

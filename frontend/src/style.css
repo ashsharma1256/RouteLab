@@ -1484,3 +1484,18 @@ header {
     padding: 14px;
   }
 }
+
+/* MapTiler attribution */
+
+.maptiler-credit {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  z-index: 1000;
+}
+
+.maptiler-credit img {
+  display: block;
+  width: 90px;
+  height: auto;
+}
