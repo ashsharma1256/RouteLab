@@ -111,7 +111,7 @@ function Layers({
       <TileLayer
         url={
           mapTilerKey
-            ? `https://api.maptiler.com/maps/outdoor-v4/256/{z}/{x}/{y}.png?key=${mapTilerKey}`
+            ? `https://api.maptiler.com/maps/topo-v4/256/{z}/{x}/{y}.png?key=${mapTilerKey}`
             : "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         }
         className="tiles"
