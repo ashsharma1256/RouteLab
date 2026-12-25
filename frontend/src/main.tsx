@@ -299,6 +299,9 @@ function App() {
           </label>
         )}
         <div className="utility-links">
+          <a href="https://ashishsharma.net">
+            ashishsharma.net
+          </a>
           <a
             href="https://github.com/ashsharma1256/RouteLab"
             target="_blank"
