@@ -299,7 +299,11 @@ function App() {
           </label>
         )}
         <div className="utility-links">
-          <a href="https://ashishsharma.net">
+          <a
+            href="https://ashishsharma.net"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             ashishsharma.net
           </a>
           <a
